@@ -1,16 +1,3 @@
-Master Branch
-Contains the latest stable code.
+# Ticket booking history
 
-
-
-Base Structure Branch For Representing C->S->R action
-
-Does not handle exceptions, just a simple structure to represent the action.
-
-Controller handles the Http reqet and response.
-Service handles the business logic.
-Repository handles the data access.
-
-
-Extensions.ServiceCollectionExtensions deals with the DI container and registers the services.
-Helpers.HttpContextHelper provides a common to create http response.
+The [base structure tag](https://github.com/shahbaaz12/low-level-design/tree/ticket-booking/base-structure) preserves the original `Base_Structure` branch. It shows a request flowing from a controller through a service to a repository. The [current example](.) includes additional movie, theater and show endpoints.
