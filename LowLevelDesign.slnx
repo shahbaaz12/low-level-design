@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/booking/" />
+  <Folder Name="/booking/api/">
+    <Project Path="booking/api/TicketBooking.csproj" />
+  </Folder>
+  <Folder Name="/booking/console/">
+    <Project Path="booking/console/BMS.csproj" />
+  </Folder>
+  <Folder Name="/expenses/" />
+  <Folder Name="/expenses/api/">
+    <Project Path="expenses/api/SplitWise.csproj" />
+  </Folder>
+  <Folder Name="/expenses/cli/">
+    <Project Path="expenses/cli/CLIFrameWork.csproj" />
+  </Folder>
+  <Folder Name="/expenses/settlement/">
+    <Project Path="expenses/settlement/AmountSplit.csproj" />
+  </Folder>
+  <Folder Name="/games/" />
+  <Folder Name="/games/snakes-and-ladders/">
+    <Project Path="games/snakes-and-ladders/SnakeAndLadder.csproj" />
+  </Folder>
+  <Folder Name="/games/tic-tac-toe/">
+    <Project Path="games/tic-tac-toe/TicTacToe.csproj" />
+  </Folder>
+</Solution>

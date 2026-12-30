@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,10 +18,9 @@ namespace CLIFrameWork.CommandHandlers.Commands
         {
             var words = input.Split(' ');
             var email = words[1];
-            var password = words[2];
 
             // Placeholder for controller call
-            Console.WriteLine($"User registered with email: {email}, password: {password}");
+            Console.WriteLine($"Registration demo for {email}");
         }
     }
 }

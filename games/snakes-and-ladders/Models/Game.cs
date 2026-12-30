@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,7 +21,7 @@ namespace SnakeAndLadder.Models
 
         public void PrintWinners()
         {
-            foreach (var player in Players)
+            foreach (var player in Winner)
             {
                 Console.WriteLine($"Winner: {player.Name} with position {player.Position}");
             }

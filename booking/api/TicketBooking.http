@@ -1,6 +1,6 @@
 @TicketBooking_HostAddress = http://localhost:5097
 
-GET {{TicketBooking_HostAddress}}/weatherforecast/
+GET {{TicketBooking_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###

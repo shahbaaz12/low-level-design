@@ -12,7 +12,6 @@ namespace SnakeAndLadder.Factory
         private Dictionary<int, BoardEntity> boardEntities = new Dictionary<int, BoardEntity>();
         private int size;
 
-        private int entityCount;
 
         public BoardBuilder Create()
         {
@@ -25,51 +24,28 @@ namespace SnakeAndLadder.Factory
             return this;
         }
 
-        /*Edge cases to cover:
-        1. The start and end positions for ladders and snakes should not overlap.
-        2. The start position of a snake should always be greater than its end position.
-        3. The start position of a ladder should always be less than its end position.
-        4. The start and end positions should be within the bounds of the board size.
-        5. The number of ladders and snakes should not exceed the board size.
-        6. The start index of a snake and the end index of a ladder should not be the same.
-        7. The End index of a snake should not be the same as the Start index of a ladder.
-        8. The board size must be greater than zero.
-        9. The board should not contain duplicate entities at the same position.
-        10. There should not be a snake at the start or end of the board.
-        11. There should not be a  ladder at the start or end of the board.
-
-        */
         public BoardBuilder GenerateEntities()
         {
-            if(size == 0) throw new ArgumentException("Board size must be greater than zero.");
-            int count = this.size;
-            while (size > 0)
+            if (size < 3) throw new InvalidOperationException("Board needs at least three rows.");
+
+            // Each jump has two distinct endpoints. Keep the start and finish clear.
+            int[] squares = Enumerable.Range(2, size * size - 2).ToArray();
+            Random.Shared.Shuffle(squares);
+            boardEntities.Clear();
+            int pairs = Math.Min(size, squares.Length / 4);
+            for (int i = 0; i < pairs * 4; i += 4)
             {
-                var start = GetRandom();
-                var end = GetRandom(start + 1);
-                var ladder = new Ladder(start, end );
-                boardEntities.Add(start, ladder);
+                int bottom = Math.Min(squares[i], squares[i + 1]);
+                int top = Math.Max(squares[i], squares[i + 1]);
+                boardEntities.Add(bottom, new Ladder(bottom, top));
 
-                end = GetRandom();
-                start = GetRandom(end + 1);
-                var snake = new Snake(start, end );
-
-                boardEntities.Add(end, snake);
-
-                size--;
+                int head = Math.Max(squares[i + 2], squares[i + 3]);
+                int tail = Math.Min(squares[i + 2], squares[i + 3]);
+                boardEntities.Add(head, new Snake(head, tail));
             }
             return this;
         }
 
-        public Board Build()
-        {
-             return new Board(size, boardEntities);
-        }
-
-        private int GetRandom(int start = 2)
-        {
-            Random random = new Random();
-            return random.Next(start, size * size );
-        }
+        public Board Build() => new Board(size, boardEntities);
     }
 }

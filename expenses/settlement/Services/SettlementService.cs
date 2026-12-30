@@ -1,4 +1,4 @@
-﻿using AmountSplit.Models.DbContext;
+using AmountSplit.Models.DbContext;
 using AmountSplit.Models.Dtos;
 using AmountSplit.Services.Contracts;
 using System;
@@ -14,7 +14,7 @@ namespace AmountSplit.Services
         private readonly ISettlementStrategy _settlementStrategy;
         public SettlementService()
         {
-            _settlementStrategy = new HeapSettleUpStrategy();
+            _settlementStrategy = new HeapSettlementStrategy();
         }
         public List<Transaction> SettleGroup(int groupId)
         {

@@ -1,4 +1,4 @@
-﻿using BMS.Models.DbContext;
+using BMS.Models.DbContext;
 using BMS.Models.Reservations;
 
 namespace BMS
@@ -23,7 +23,7 @@ namespace BMS
 
             Console.WriteLine($"Total Price: {response.TotalPrice}");
             Console.WriteLine($"Seats Booked: {string.Join(", ", response.BookedSeatIds)}");
-            Console.ReadKey();
+            if (!Console.IsInputRedirected) Console.ReadKey();
         }
     }
 }

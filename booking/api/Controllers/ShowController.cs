@@ -1,8 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using TicketBooking.Constants;
 using TicketBooking.Helpers;
 using TicketBooking.Models;
-using TicketBooking.Models.Dtos.Show;
 using TicketBooking.Models.Dtos.Show;
 using TicketBooking.Services;
 using TicketBooking.Services.Contracts;

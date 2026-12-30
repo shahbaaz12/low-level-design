@@ -1,4 +1,4 @@
-﻿using AmountSplit.Constants;
+using AmountSplit.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,6 +26,7 @@ namespace AmountSplit.Models.DbContext
             user3.Id = 3;
             var user4 = new User("jill", "jill123");
 
+            user4.Id = 4;
             Users.AddRange(new List<User> { user1, user2, user3, user4 });
 
             // Groups
@@ -60,7 +61,10 @@ namespace AmountSplit.Models.DbContext
             var ed4 = new ExpenseDetail(user3.Id, 1000, expense1.Id, EXPENSE_TYPE.PAID_BY, "ReturnTrip Cab");
             ed4.Id = 4;
 
-            ExpenseDetails.AddRange(new List<ExpenseDetail> { ed1, ed2, ed3, ed4 });
+            // Include the fourth participant who paid nothing on the trip.
+            var ed5 = new ExpenseDetail(user4.Id, 0, expense1.Id, EXPENSE_TYPE.PAID_BY, "No payment");
+            ed5.Id = 5;
+            ExpenseDetails.AddRange(new List<ExpenseDetail> { ed1, ed2, ed3, ed4, ed5 });
         }
     }
 }

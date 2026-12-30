@@ -1,4 +1,4 @@
-﻿using SnakeAndLadder.Service;
+using SnakeAndLadder.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,12 +21,13 @@ namespace SnakeAndLadder.Models
 
         public void MakeMove(int dice, Board board)
         {
-            var newPosition = Position + DiceUtil.RollDice(dice);
+            int roll = DiceUtil.RollDice(dice);
+            int newPosition = Position + roll;
 
-            if( newPosition > board.Size)
+            if (newPosition > board.Size * board.Size)
             {
                 // If the new position exceeds the board size, stay in the same position
-                Console.WriteLine($"{Name} rolled a {dice} but cannot move beyond the board size. Staying at position {Position}.");
+                Console.WriteLine($"{Name} rolled a {roll} but cannot move beyond the board size. Staying at position {Position}.");
                 return;
             }
             // Check if the new position has a snake or ladder

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -86,7 +86,7 @@ namespace TicTacToe.Models
             var i = move.Cell.X;
             var j = move.Cell.Y;
 
-            if (this.Board.grid[i][j].Symbol.Sym == SYMBOLS.DEFAULT)
+            if (i >= 0 && i < Board.Size && j >= 0 && j < Board.Size && Board.grid[i][j].Symbol.Sym == SYMBOLS.DEFAULT)
                 return true;
             return false;
 

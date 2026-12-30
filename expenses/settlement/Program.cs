@@ -1,4 +1,4 @@
-﻿using AmountSplit.Controllers;
+using AmountSplit.Controllers;
 using AmountSplit.Models.DbContext;
 using AmountSplit.Models.Dtos;
 using System;
@@ -28,7 +28,7 @@ namespace AmountSplit
 
 
 
-            Console.ReadKey();
+            if (!Console.IsInputRedirected) Console.ReadKey();
         }
     }
 }

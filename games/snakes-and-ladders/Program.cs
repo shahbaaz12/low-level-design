@@ -1,4 +1,4 @@
-﻿using SnakeAndLadder.Controllers;
+using SnakeAndLadder.Controllers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,10 +15,10 @@ namespace SnakeAndLadder
 
             var game = gc.CreateGame();
 
-            while(!game.IsGameOver  )
+            gc.PrintBoard(game);
+            while (!game.IsGameOver)
             {
                 gc.PlayTurn(game);
-                gc.PrintBoard(game);
             }
             gc.printWinners(game);
         }

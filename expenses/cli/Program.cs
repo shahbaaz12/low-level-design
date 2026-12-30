@@ -1,4 +1,4 @@
-﻿using CLIFrameWork.CommandHandlers;
+using CLIFrameWork.CommandHandlers;
 using CLIFrameWork.CommandHandlers.Commands;
 using System;
 using System.Collections.Generic;
@@ -18,14 +18,14 @@ namespace CLIFrameWork
           
             cx.Add(registerUserCommand);
            
-            Console.WriteLine("Enter a command (e.g., RegisterUser email password):");
+            Console.WriteLine("Enter a command (e.g., RegisterUser demo@example.org sample):");
 
             var input = Console.ReadLine();
 
             while (!string.IsNullOrEmpty(input))
             {
                 cx.Execute(input); // Execute the command based on user input
-                Console.WriteLine("Enter a command (e.g., RegisterUser email password):");
+                Console.WriteLine("Enter a command (e.g., RegisterUser demo@example.org sample):");
                 input = Console.ReadLine();
             }
         }

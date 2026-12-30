@@ -8,19 +8,19 @@ public class Client {
 
     public static void main(String[] args) throws ExecutionException, InterruptedException {
         System.out.println("Start");
-        var ex = Executors.newFixedThreadPool(2);
-        var value = new Value();
-        value.val = 0;
-        var adder = new Adder(value);
-        var subtr = new Subtractor(value);
+        try (var ex = Executors.newFixedThreadPool(2)) {
+            var value = new Value();
+            value.val = 0;
+            var adder = new Adder(value);
+            var subtr = new Subtractor(value);
 
-        Future<Void> adderFuture =  ex.submit(adder);
-        Future<Void> subtrFuture = ex.submit(subtr);
+            Future<Void> adderFuture =  ex.submit(adder);
+            Future<Void> subtrFuture = ex.submit(subtr);
 
-        adderFuture.get();
-        subtrFuture.get();
+            adderFuture.get();
+            subtrFuture.get();
 
-        System.out.println("Final ans : "+ value.val);
-
+            System.out.println("Final ans : "+ value.val);
+        }
     }
 }

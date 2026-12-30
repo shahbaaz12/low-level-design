@@ -1,4 +1,4 @@
-﻿using AmountSplit.Models;
+using AmountSplit.Models;
 using AmountSplit.Models.Dtos;
 using AmountSplit.Services.Contracts;
 using System;
@@ -11,7 +11,6 @@ namespace AmountSplit.Services
 {
     public class HeapSettlementStrategy : ISettlementStrategy
     {
-        //TODO: Implement Priority Queue
         public List<Transaction> SettleLinear(List<Expense> expenses)
         {
             // Step 1: Build a map of user → net amount (how much they paid vs owed)
@@ -30,6 +29,15 @@ namespace AmountSplit.Services
                         expensesMap[expenseUser.User] = expenseUser.Amount;
                     }
                 }
+            }
+
+            // Split the total among participants, allocating any remainder by user ID.
+            if (expensesMap.Count == 0) return new List<Transaction>();
+            int share = Math.DivRem(expensesMap.Values.Sum(), expensesMap.Count, out int remainder);
+            foreach (var user in expensesMap.Keys.OrderBy(u => u.Id).ToArray())
+            {
+                expensesMap[user] -= share + (remainder > 0 ? 1 : 0);
+                if (remainder > 0) remainder--;
             }
 
             // Step 2: Create two priority queues (heaps)

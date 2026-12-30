@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,8 +26,11 @@ namespace TicTacToe
 
                // gc.CheckForUndo(game);
             }
-            Console.WriteLine("Press any key to continue");
-            Console.ReadKey();
+            if (!Console.IsInputRedirected)
+            {
+                Console.WriteLine("Press any key to continue");
+                Console.ReadKey();
+            }
 
         }
     }
