@@ -1,0 +1,16 @@
+# Build products and local tools
+[Bb]in/
+[Oo]bj/
+[Pp]ackages/
+out/
+*.class
+*.user
+*.suo
+.vs/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+.env
+appsettings.Local.json
